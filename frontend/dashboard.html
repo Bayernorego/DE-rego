@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard | DE-Rego</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+</head>
+<body class="dashboard-page">
+  <div class="dashboard-layout">
+    <!-- SIDEBAR -->
+    <aside class="dashboard-sidebar" id="dashSidebar">
+      <div class="sidebar-brand">
+        <span class="nav__logo">DE-REGO</span>
+        <span>Admin Panel</span>
+      </div>
+      <nav class="sidebar-nav">
+        <ul>
+          <li class="active"><a href="#" data-page="overview"><span>📊</span> Overview</a></li>
+          <li><a href="#" data-page="orders"><span>📦</span> Orders</a></li>
+          <li><a href="#" data-page="menu-mgmt"><span>🍽️</span> Menu</a></li>
+          <li><a href="#" data-page="customers"><span>👥</span> Customers</a></li>
+          <li><a href="#" data-page="payments"><span>💳</span> Payments</a></li>
+          <li><a href="#" data-page="analytics"><span>📈</span> Analytics</a></li>
+          <li><a href="#" data-page="settings"><span>⚙️</span> Settings</a></li>
+        </ul>
+      </nav>
+      <div class="sidebar-user">
+        <div class="user-avatar">A</div>
+        <div>
+          <strong>Admin User</strong>
+          <span>admin@derego.com</span>
+        </div>
+        <a href="index.html" title="Logout">🚪</a>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="dashboard-main">
+      <header class="dashboard-header">
+        <button class="sidebar-toggle" id="sidebarToggle">☰</button>
+        <div class="dashboard-header__title">
+          <h1 id="pageTitle">Overview</h1>
+          <p id="pageSubtitle">Welcome back, Admin. Here's what's happening today.</p>
+        </div>
+        <div class="dashboard-header__actions">
+          <div class="realtime-badge">🟢 Live</div>
+          <div class="date-display" id="dateDisplay"></div>
+        </div>
+      </header>
+
+      <!-- OVERVIEW PAGE -->
+      <div class="dashboard-page active" id="page-overview">
+        <!-- KPI CARDS -->
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-card__icon" style="background:#fff3e0">📦</div>
+            <div class="kpi-card__data">
+              <span class="kpi-label">Today's Orders</span>
+              <strong class="kpi-value" id="kpiOrders">—</strong>
+              <span class="kpi-change kpi-change--up" id="kpiOrdersChange">+12%</span>
+            </div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-card__icon" style="background:#e8f5e9">💰</div>
+            <div class="kpi-card__data">
+              <span class="kpi-label">Today's Revenue</span>
+              <strong class="kpi-value" id="kpiRevenue">—</strong>
+              <span class="kpi-change kpi-change--up" id="kpiRevenueChange">+8%</span>
+            </div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-card__icon" style="background:#e3f2fd">👥</div>
+            <div class="kpi-card__data">
+              <span class="kpi-label">New Customers</span>
+              <strong class="kpi-value" id="kpiCustomers">—</strong>
+              <span class="kpi-change kpi-change--up">+5%</span>
+            </div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-card__icon" style="background:#fce4ec">⭐</div>
+            <div class="kpi-card__data">
+              <span class="kpi-label">Avg Rating</span>
+              <strong class="kpi-value">4.9</strong>
+              <span class="kpi-change kpi-change--up">+0.1</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- LIVE ORDERS FEED -->
+        <div class="dash-grid">
+          <div class="dash-card dash-card--wide">
+            <div class="dash-card__header">
+              <h3>Live Order Feed</h3>
+              <span class="live-dot">● Live</span>
+            </div>
+            <div class="orders-table-wrap">
+              <table class="orders-table">
+                <thead>
+                  <tr>
+                    <th>Order ID</th>
+                    <th>Customer</th>
+                    <th>Items</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+                    <th>Time</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="liveOrdersBody">
+                  <tr><td colspan="7" style="text-align:center;padding:2rem">Loading orders...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="dash-card">
+            <div class="dash-card__header"><h3>Top Dishes Today</h3></div>
+            <ul class="top-dishes-list" id="topDishesList"></ul>
+          </div>
+        </div>
+
+        <!-- REVENUE CHART -->
+        <div class="dash-card">
+          <div class="dash-card__header">
+            <h3>Weekly Revenue</h3>
+            <div class="chart-tabs">
+              <button class="chart-tab active">Week</button>
+              <button class="chart-tab">Month</button>
+            </div>
+          </div>
+          <div class="chart-container">
+            <canvas id="revenueChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- ORDERS PAGE -->
+      <div class="dashboard-page" id="page-orders">
+        <div class="dash-card">
+          <div class="dash-card__header">
+            <h3>All Orders</h3>
+            <div class="order-filters">
+              <select id="orderStatusFilter">
+                <option value="all">All Status</option>
+                <option value="pending">Pending</option>
+                <option value="confirmed">Confirmed</option>
+                <option value="preparing">Preparing</option>
+                <option value="ready">Ready</option>
+                <option value="delivered">Delivered</option>
+                <option value="cancelled">Cancelled</option>
+              </select>
+              <input type="date" id="orderDateFilter" />
+            </div>
+          </div>
+          <div class="orders-table-wrap">
+            <table class="orders-table">
+              <thead>
+                <tr><th>Order ID</th><th>Customer</th><th>Items</th><th>Amount</th><th>Delivery</th><th>Status</th><th>Time</th><th>Actions</th></tr>
+              </thead>
+              <tbody id="allOrdersBody"></tbody>
+            </table>
+          </div>
+          <div class="table-pagination" id="ordersPagination"></div>
+        </div>
+      </div>
+
+      <!-- MENU MANAGEMENT PAGE -->
+      <div class="dashboard-page" id="page-menu-mgmt">
+        <div class="dash-card">
+          <div class="dash-card__header">
+            <h3>Menu Items</h3>
+            <button class="btn btn--primary" id="addMenuItemBtn">+ Add Item</button>
+          </div>
+          <div class="menu-mgmt-filters">
+            <input type="text" placeholder="Search items..." id="menuSearchAdmin" />
+            <select id="menuCatFilter">
+              <option value="all">All Categories</option>
+              <option value="starters">Starters</option>
+              <option value="mains">Mains</option>
+              <option value="grills">Grills</option>
+              <option value="seafood">Seafood</option>
+              <option value="desserts">Desserts</option>
+              <option value="drinks">Drinks</option>
+            </select>
+          </div>
+          <div class="menu-items-grid" id="adminMenuGrid"></div>
+        </div>
+      </div>
+
+      <!-- CUSTOMERS PAGE -->
+      <div class="dashboard-page" id="page-customers">
+        <div class="dash-card">
+          <div class="dash-card__header"><h3>Customers</h3></div>
+          <div class="orders-table-wrap">
+            <table class="orders-table">
+              <thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Orders</th><th>Total Spent</th><th>Joined</th></tr></thead>
+              <tbody id="customersBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- PAYMENTS PAGE -->
+      <div class="dashboard-page" id="page-payments">
+        <div class="kpi-grid">
+          <div class="kpi-card"><div class="kpi-card__icon" style="background:#e8f5e9">💰</div><div class="kpi-card__data"><span class="kpi-label">Total Revenue</span><strong class="kpi-value" id="totalRevenue">—</strong></div></div>
+          <div class="kpi-card"><div class="kpi-card__icon" style="background:#fff3e0">✅</div><div class="kpi-card__data"><span class="kpi-label">Successful Payments</span><strong class="kpi-value" id="successPayments">—</strong></div></div>
+          <div class="kpi-card"><div class="kpi-card__icon" style="background:#fce4ec">❌</div><div class="kpi-card__data"><span class="kpi-label">Failed Payments</span><strong class="kpi-value" id="failedPayments">—</strong></div></div>
+        </div>
+        <div class="dash-card">
+          <div class="dash-card__header"><h3>Transaction History</h3></div>
+          <div class="orders-table-wrap">
+            <table class="orders-table">
+              <thead><tr><th>Reference</th><th>Customer</th><th>Amount</th><th>Status</th><th>Method</th><th>Date</th></tr></thead>
+              <tbody id="transactionsBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- SETTINGS PAGE -->
+      <div class="dashboard-page" id="page-settings">
+        <div class="dash-card">
+          <div class="dash-card__header"><h3>System Settings</h3></div>
+          <div class="settings-grid">
+            <div class="settings-section">
+              <h4>Restaurant Info</h4>
+              <div class="form-group"><label>Restaurant Name</label><input type="text" value="DE-Rego Restaurant" /></div>
+              <div class="form-group"><label>Address</label><input type="text" value="15 Culinary Street, Victoria Island, Lagos" /></div>
+              <div class="form-group"><label>Phone</label><input type="tel" value="+234 800 DE-REGO" /></div>
+            </div>
+            <div class="settings-section">
+              <h4>Order Settings</h4>
+              <div class="form-group"><label>Delivery Fee (₦)</label><input type="number" value="1500" /></div>
+              <div class="form-group"><label>Min Order Amount (₦)</label><input type="number" value="3000" /></div>
+              <div class="form-group"><label>Delivery Radius (km)</label><input type="number" value="15" /></div>
+            </div>
+            <div class="settings-section">
+              <h4>Paystack Settings</h4>
+              <div class="form-group"><label>Public Key</label><input type="text" placeholder="pk_live_..." /></div>
+              <div class="form-group"><label>Secret Key</label><input type="password" placeholder="sk_live_..." /></div>
+            </div>
+          </div>
+          <button class="btn btn--primary">Save Settings</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ADD/EDIT MENU ITEM MODAL -->
+  <div class="modal" id="menuItemModal" style="display:none">
+    <div class="modal__overlay" id="menuModalOverlay"></div>
+    <div class="modal__content">
+      <button class="modal__close" id="menuModalClose">✕</button>
+      <h2 id="menuModalTitle">Add Menu Item</h2>
+      <form id="menuItemForm">
+        <div class="form-row">
+          <div class="form-group"><label>Item Name *</label><input type="text" id="itemName" required /></div>
+          <div class="form-group"><label>Category *</label>
+            <select id="itemCategory" required>
+              <option value="starters">Starters</option><option value="mains">Mains</option>
+              <option value="grills">Grills</option><option value="seafood">Seafood</option>
+              <option value="desserts">Desserts</option><option value="drinks">Drinks</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group"><label>Description *</label><textarea id="itemDesc" rows="3" required></textarea></div>
+        <div class="form-row">
+          <div class="form-group"><label>Price (₦) *</label><input type="number" id="itemPrice" min="0" step="50" required /></div>
+          <div class="form-group"><label>Emoji Icon</label><input type="text" id="itemEmoji" placeholder="🍲" maxlength="2" /></div>
+        </div>
+        <div class="form-row">
+          <label class="checkbox-label"><input type="checkbox" id="itemVeg" /> Vegetarian</label>
+          <label class="checkbox-label"><input type="checkbox" id="itemSpicy" /> Spicy</label>
+          <label class="checkbox-label"><input type="checkbox" id="itemGluten" /> Gluten-Free</label>
+          <label class="checkbox-label"><input type="checkbox" id="itemAvailable" checked /> Available</label>
+        </div>
+        <div class="form-row">
+          <button type="button" class="btn btn--outline" id="cancelMenuItem">Cancel</button>
+          <button type="submit" class="btn btn--primary">Save Item</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="js/app.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

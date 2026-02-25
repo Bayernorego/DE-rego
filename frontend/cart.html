@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cart &amp; Checkout | DE-Rego Restaurant</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="cart-page">
+  <nav class="nav" id="navbar">
+    <div class="nav__brand"><span class="nav__logo">DE-REGO</span><span class="nav__tagline">Est. 2024</span></div>
+    <div class="nav__actions">
+      <a href="cart.html" class="btn-cart active">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        <span class="cart-count" id="cartCount">0</span>
+      </a>
+      <a href="auth.html" class="btn btn--outline">Sign In</a>
+    </div>
+  </nav>
+
+  <div class="page-hero">
+    <div class="container">
+      <nav class="breadcrumb"><a href="index.html">Home</a> / <a href="menu.html">Menu</a> / <span>Cart</span></nav>
+      <h1>Your <em>Cart</em></h1>
+    </div>
+  </div>
+
+  <section class="cart-section">
+    <div class="container">
+      <div class="cart-layout" id="cartLayout">
+        <!-- Populated by JS -->
+      </div>
+      <div class="cart-empty" id="cartEmpty" style="display:none">
+        <div class="cart-empty__content">
+          <span class="cart-empty__icon">🛒</span>
+          <h2>Your cart is empty</h2>
+          <p>Looks like you haven't added anything to your cart yet. Let's fix that!</p>
+          <a href="menu.html" class="btn btn--primary btn--large">Browse Menu</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHECKOUT MODAL -->
+  <div class="modal" id="checkoutModal">
+    <div class="modal__overlay" id="modalOverlay"></div>
+    <div class="modal__content">
+      <button class="modal__close" id="modalClose">✕</button>
+      <h2>Complete Your Order</h2>
+
+      <!-- CHECKOUT STEPS -->
+      <div class="checkout-steps">
+        <div class="checkout-step active" data-step="1"><span>1</span> Details</div>
+        <div class="checkout-step-line"></div>
+        <div class="checkout-step" data-step="2"><span>2</span> Delivery</div>
+        <div class="checkout-step-line"></div>
+        <div class="checkout-step" data-step="3"><span>3</span> Payment</div>
+      </div>
+
+      <form id="checkoutForm">
+        <!-- STEP 1: Personal Details -->
+        <div class="checkout-panel active" id="step1">
+          <h3>Personal Details</h3>
+          <div class="form-row">
+            <div class="form-group">
+              <label>First Name *</label>
+              <input type="text" id="firstName" placeholder="John" required />
+            </div>
+            <div class="form-group">
+              <label>Last Name *</label>
+              <input type="text" id="lastName" placeholder="Doe" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Email Address *</label>
+            <input type="email" id="emailAddr" placeholder="john@example.com" required />
+          </div>
+          <div class="form-group">
+            <label>Phone Number *</label>
+            <input type="tel" id="phone" placeholder="+234 800 0000 000" required />
+          </div>
+          <button type="button" class="btn btn--primary btn--full" id="toStep2">Continue to Delivery</button>
+        </div>
+
+        <!-- STEP 2: Delivery -->
+        <div class="checkout-panel" id="step2">
+          <h3>Delivery Details</h3>
+          <div class="delivery-options">
+            <label class="delivery-option">
+              <input type="radio" name="delivery" value="delivery" checked />
+              <div class="delivery-option__card">
+                <span>🛵</span>
+                <div><strong>Home Delivery</strong><p>30–45 mins · ₦1,500</p></div>
+              </div>
+            </label>
+            <label class="delivery-option">
+              <input type="radio" name="delivery" value="pickup" />
+              <div class="delivery-option__card">
+                <span>🏃</span>
+                <div><strong>Pick Up</strong><p>Ready in 20 mins · Free</p></div>
+              </div>
+            </label>
+          </div>
+          <div id="deliveryFields">
+            <div class="form-group">
+              <label>Street Address *</label>
+              <input type="text" id="address" placeholder="15 Broad Street" required />
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>City *</label>
+                <input type="text" id="city" placeholder="Lagos" required />
+              </div>
+              <div class="form-group">
+                <label>State *</label>
+                <select id="state" required>
+                  <option value="">Select State</option>
+                  <option>Lagos</option><option>Abuja</option><option>Ogun</option>
+                  <option>Rivers</option><option>Kano</option><option>Other</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Special Instructions</label>
+              <textarea rows="3" id="instructions" placeholder="E.g. Gate code, call before delivery..."></textarea>
+            </div>
+          </div>
+          <div class="form-row">
+            <button type="button" class="btn btn--outline" id="backToStep1">← Back</button>
+            <button type="button" class="btn btn--primary" id="toStep3">Continue to Payment →</button>
+          </div>
+        </div>
+
+        <!-- STEP 3: Payment -->
+        <div class="checkout-panel" id="step3">
+          <h3>Payment</h3>
+          <div class="order-summary-mini" id="orderSummaryMini"></div>
+          <div class="payment-section">
+            <div class="paystack-info">
+              <div class="paystack-logo">🔐 Secured by Paystack</div>
+              <p>You will be redirected to Paystack's secure payment page to complete your order.</p>
+            </div>
+            <div class="promo-section">
+              <label>Have a promo code?</label>
+              <div class="promo-input">
+                <input type="text" id="promoCode" placeholder="Enter promo code" />
+                <button type="button" class="btn btn--outline" id="applyPromo">Apply</button>
+              </div>
+              <p class="promo-msg" id="promoMsg"></p>
+            </div>
+          </div>
+          <div class="form-row">
+            <button type="button" class="btn btn--outline" id="backToStep2">← Back</button>
+            <button type="button" class="btn btn--gold btn--large" id="payNowBtn">
+              Pay with Paystack 💳
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ORDER SUCCESS -->
+  <div class="order-success" id="orderSuccess" style="display:none">
+    <div class="order-success__content">
+      <div class="success-icon">✅</div>
+      <h2>Order Placed Successfully!</h2>
+      <p>Thank you for your order! You'll receive a confirmation email shortly.</p>
+      <div class="order-success__id">Order ID: <strong id="successOrderId"></strong></div>
+      <div class="order-success__actions">
+        <a href="index.html" class="btn btn--outline">Back to Home</a>
+        <a href="menu.html" class="btn btn--primary">Order Again</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="js/app.js"></script>
+  <script src="js/cart.js"></script>
+</body>
+</html>

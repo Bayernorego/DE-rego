@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DE-Rego Restaurant | Extraordinary Cuisine</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <nav class="nav" id="navbar">
+    <div class="nav__brand">
+      <span class="nav__logo">DE-REGO</span>
+      <span class="nav__tagline">Est. 2024</span>
+    </div>
+    <ul class="nav__links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="menu.html">Menu</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav__actions">
+      <a href="cart.html" class="btn-cart" id="cartBtn">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        <span class="cart-count" id="cartCount">0</span>
+      </a>
+      <a href="auth.html" class="btn btn--outline">Sign In</a>
+      <a href="menu.html" class="btn btn--primary">Order Now</a>
+    </div>
+    <button class="nav__hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </nav>
+
+  <section class="hero">
+    <div class="hero__bg">
+      <div class="hero__glow hero__glow--1"></div>
+      <div class="hero__glow hero__glow--2"></div>
+    </div>
+    <div class="hero__content">
+      <span class="hero__badge">✦ Premium Dining Experience</span>
+      <h1 class="hero__title"><em>Taste the</em><br>Extraordinary</h1>
+      <p class="hero__desc">DE-Rego brings you bold, authentic flavours crafted by world-class chefs. Order online and experience restaurant-quality meals delivered to your door.</p>
+      <div class="hero__cta">
+        <a href="menu.html" class="btn btn--gold btn--large">Explore Menu</a>
+        <a href="#about" class="btn btn--ghost btn--large">Our Story</a>
+      </div>
+      <div class="hero__stats">
+        <div class="stat"><strong>12K+</strong><span>Happy Customers</span></div>
+        <div class="stat"><strong>80+</strong><span>Menu Items</span></div>
+        <div class="stat"><strong>4.9★</strong><span>Avg Rating</span></div>
+      </div>
+    </div>
+    <div class="hero__visual">
+      <div class="hero__plate">
+        <div class="hero__plate-ring"></div>
+        <div class="hero__plate-inner"><span class="plate-emoji">🍽️</span></div>
+      </div>
+      <div class="hero__float hero__float--1">🫕</div>
+      <div class="hero__float hero__float--2">🥗</div>
+      <div class="hero__float hero__float--3">🍤</div>
+    </div>
+  </section>
+
+  <section class="categories">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-badge">What We Serve</span>
+        <h2>Our Specialties</h2>
+        <p>Each dish is crafted with premium ingredients, bold spices, and culinary passion.</p>
+      </div>
+      <div class="categories__grid">
+        <a href="menu.html?cat=starters" class="category-card"><div class="category-card__img">🥗</div><h3>Starters</h3><p>14 Items</p></a>
+        <a href="menu.html?cat=mains" class="category-card category-card--featured"><div class="category-card__img">🍲</div><h3>Main Course</h3><p>32 Items</p><span class="category-card__badge">Popular</span></a>
+        <a href="menu.html?cat=grills" class="category-card"><div class="category-card__img">🥩</div><h3>Grills &amp; BBQ</h3><p>18 Items</p></a>
+        <a href="menu.html?cat=seafood" class="category-card"><div class="category-card__img">🦞</div><h3>Seafood</h3><p>22 Items</p></a>
+        <a href="menu.html?cat=desserts" class="category-card"><div class="category-card__img">🍮</div><h3>Desserts</h3><p>10 Items</p></a>
+        <a href="menu.html?cat=drinks" class="category-card"><div class="category-card__img">🥂</div><h3>Drinks</h3><p>20 Items</p></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="featured">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-badge">Chef's Selection</span>
+        <h2>Fan Favourites</h2>
+        <p>The dishes our guests keep coming back for.</p>
+      </div>
+      <div class="dishes__grid" id="featuredDishes"></div>
+      <div style="text-align:center;margin-top:3rem">
+        <a href="menu.html" class="btn btn--primary btn--large">View Full Menu</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="container">
+      <div class="about__grid">
+        <div class="about__visual">
+          <div class="about__card about__card--main">
+            <span class="about__emoji">👨‍🍳</span>
+            <div><strong>Head Chef Marcus</strong><span>15 years of culinary mastery</span></div>
+          </div>
+          <div class="about__card about__card--secondary">
+            <span class="about__emoji">🏆</span>
+            <div><strong>Award Winning</strong><span>Best Restaurant 2023 &amp; 2024</span></div>
+          </div>
+          <div class="about__orb"></div>
+        </div>
+        <div class="about__content">
+          <span class="section-badge">Our Story</span>
+          <h2>Born from a Passion<br><em>for Bold Flavours</em></h2>
+          <p>DE-Rego was founded in 2024 with a simple mission: to bring extraordinary restaurant-quality cuisine to every table — whether you dine in or order online.</p>
+          <p>Every recipe has been meticulously developed by our award-winning culinary team, using only the freshest locally-sourced and imported premium ingredients.</p>
+          <div class="about__values">
+            <div class="value"><span>🌿</span><div><strong>Fresh Ingredients</strong><p>Sourced daily from local farms and premium suppliers.</p></div></div>
+            <div class="value"><span>⚡</span><div><strong>Fast Delivery</strong><p>Orders processed and delivered within 30–45 minutes.</p></div></div>
+            <div class="value"><span>🔒</span><div><strong>Secure Payments</strong><p>Powered by Paystack for safe, instant transactions.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="testimonials">
+    <div class="container">
+      <div class="section-header"><span class="section-badge">Reviews</span><h2>What Our Guests Say</h2></div>
+      <div class="testimonials__grid">
+        <div class="testimonial-card"><div class="stars">★★★★★</div><p>"Absolutely incredible food. The jollof rice is the best I've ever tasted. DE-Rego never disappoints!"</p><div class="testimonial-card__author"><div class="author-avatar">AM</div><div><strong>Amara M.</strong><span>Lagos, Nigeria</span></div></div></div>
+        <div class="testimonial-card testimonial-card--featured"><div class="stars">★★★★★</div><p>"Fast delivery, beautiful packaging, and the food was piping hot. The grilled fish platter is a must-try!"</p><div class="testimonial-card__author"><div class="author-avatar">KO</div><div><strong>Kwame O.</strong><span>Accra, Ghana</span></div></div></div>
+        <div class="testimonial-card"><div class="stars">★★★★★</div><p>"Ordered for a corporate lunch — 20 people, all perfectly delivered on time. DE-Rego handles it all!"</p><div class="testimonial-card__author"><div class="author-avatar">FN</div><div><strong>Fatima N.</strong><span>Abuja, Nigeria</span></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="how-it-works">
+    <div class="container">
+      <div class="section-header"><span class="section-badge">Simple Process</span><h2>Order in 3 Easy Steps</h2></div>
+      <div class="steps">
+        <div class="step"><div class="step__num">01</div><div class="step__icon">🔍</div><h3>Browse Menu</h3><p>Explore 80+ dishes across 6 categories. Filter by dietary preference.</p></div>
+        <div class="step__connector"></div>
+        <div class="step"><div class="step__num">02</div><div class="step__icon">🛒</div><h3>Add to Cart</h3><p>Customize your order, choose quantities, and add special instructions.</p></div>
+        <div class="step__connector"></div>
+        <div class="step"><div class="step__num">03</div><div class="step__icon">💳</div><h3>Pay &amp; Enjoy</h3><p>Pay securely via Paystack and track your order in real time.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="newsletter">
+    <div class="container">
+      <div class="newsletter__card">
+        <div class="newsletter__content">
+          <h2>Get 10% Off Your First Order</h2>
+          <p>Subscribe to our newsletter for exclusive deals, new menu updates, and seasonal offers.</p>
+          <form class="newsletter__form" id="newsletterForm">
+            <input type="email" placeholder="Enter your email address" required />
+            <button type="submit" class="btn btn--gold">Subscribe</button>
+          </form>
+        </div>
+        <div class="newsletter__visual">🎁</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="container">
+      <div class="contact__grid">
+        <div class="contact__info">
+          <span class="section-badge">Get In Touch</span>
+          <h2>We'd Love to<br>Hear From You</h2>
+          <div class="contact__details">
+            <div class="contact__item"><span>📍</span><div><strong>Location</strong><p>15 Culinary Street, Victoria Island, Lagos, Nigeria</p></div></div>
+            <div class="contact__item"><span>📞</span><div><strong>Phone</strong><p>+234 800 DE-REGO</p></div></div>
+            <div class="contact__item"><span>📧</span><div><strong>Email</strong><p>hello@derego.com</p></div></div>
+            <div class="contact__item"><span>🕐</span><div><strong>Hours</strong><p>Mon–Sun: 9:00 AM – 11:00 PM</p></div></div>
+          </div>
+        </div>
+        <form class="contact__form" id="contactForm">
+          <div class="form-group"><label>Full Name</label><input type="text" placeholder="John Doe" required /></div>
+          <div class="form-group"><label>Email</label><input type="email" placeholder="john@example.com" required /></div>
+          <div class="form-group"><label>Message</label><textarea rows="5" placeholder="How can we help you?" required></textarea></div>
+          <button type="submit" class="btn btn--primary btn--full">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <span class="nav__logo">DE-REGO</span>
+          <p>Extraordinary cuisine, delivered to your door. Experience the finest flavours from our kitchen to your table.</p>
+          <div class="footer__socials"><a href="#">📸</a><a href="#">🐦</a><a href="#">👍</a><a href="#">🎵</a></div>
+        </div>
+        <div class="footer__links"><h4>Quick Links</h4><ul><li><a href="index.html">Home</a></li><li><a href="menu.html">Menu</a></li><li><a href="cart.html">Cart</a></li><li><a href="auth.html">Account</a></li></ul></div>
+        <div class="footer__links"><h4>Support</h4><ul><li><a href="#">FAQ</a></li><li><a href="#">Track Order</a></li><li><a href="#">Privacy Policy</a></li><li><a href="#">Terms</a></li></ul></div>
+        <div class="footer__payment">
+          <h4>We Accept</h4>
+          <div class="payment-badges"><span class="payment-badge">💳 Visa</span><span class="payment-badge">💳 Mastercard</span><span class="payment-badge">🏦 Bank Transfer</span><span class="payment-badge">📱 USSD</span></div>
+          <p class="footer__secure">🔒 Secured by <strong>Paystack</strong></p>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p>© 2024 DE-Rego Restaurant. All rights reserved.</p>
+        <p>Made with ❤️ for food lovers everywhere.</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="mobile-nav" id="mobileNav">
+    <button class="mobile-nav__close" id="mobileClose">✕</button>
+    <ul><li><a href="index.html">Home</a></li><li><a href="menu.html">Menu</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li><li><a href="auth.html">Sign In</a></li><li><a href="menu.html" class="btn btn--primary">Order Now</a></li></ul>
+  </div>
+  <div class="overlay" id="overlay"></div>
+
+  <script src="js/app.js"></script>
+  <script src="js/index.js"></script>
+</body>
+</html>

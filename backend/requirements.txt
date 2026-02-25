@@ -1,0 +1,38 @@
+# DE-REGO — Python Dependencies
+# Install with: pip install -r requirements.txt
+
+# Core Framework
+Django==4.2.13
+djangorestframework==3.15.1
+djangorestframework-simplejwt==5.3.1
+
+# Database
+psycopg2-binary==2.9.9
+dj-database-url==2.1.0
+
+# Cache & Queue
+django-redis==5.4.0
+celery==5.3.6
+redis==5.0.3
+
+# Performance
+whitenoise==6.6.0
+gunicorn==21.2.0
+
+# CORS
+django-cors-headers==4.3.1
+
+# Filters
+django-filter==23.5
+
+# Paystack
+requests==2.31.0
+
+# Image handling
+Pillow==10.2.0
+
+# Environment
+python-decouple==3.8
+
+# Monitoring (optional)
+sentry-sdk==1.40.6

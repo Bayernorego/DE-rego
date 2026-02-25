@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Menu | DE-Rego Restaurant</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="menu-page">
+  <nav class="nav" id="navbar">
+    <div class="nav__brand"><span class="nav__logo">DE-REGO</span><span class="nav__tagline">Est. 2024</span></div>
+    <ul class="nav__links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="menu.html" class="active">Menu</a></li>
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+    <div class="nav__actions">
+      <a href="cart.html" class="btn-cart" id="cartBtn">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        <span class="cart-count" id="cartCount">0</span>
+      </a>
+      <a href="auth.html" class="btn btn--outline">Sign In</a>
+    </div>
+    <button class="nav__hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </nav>
+
+  <div class="menu-hero">
+    <div class="container">
+      <h1>Our <em>Menu</em></h1>
+      <p>80+ dishes crafted with passion, served with love.</p>
+    </div>
+  </div>
+
+  <section class="menu-section">
+    <div class="container">
+      <div class="menu-layout">
+        <!-- SIDEBAR FILTERS -->
+        <aside class="menu-sidebar">
+          <div class="sidebar-card">
+            <h3>Search</h3>
+            <div class="search-box">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+              <input type="text" id="searchInput" placeholder="Search dishes..." />
+            </div>
+          </div>
+          <div class="sidebar-card">
+            <h3>Categories</h3>
+            <ul class="filter-list" id="categoryFilters">
+              <li><button class="filter-btn active" data-cat="all">All Items <span>116</span></button></li>
+              <li><button class="filter-btn" data-cat="starters">Starters <span>14</span></button></li>
+              <li><button class="filter-btn" data-cat="mains">Main Course <span>32</span></button></li>
+              <li><button class="filter-btn" data-cat="grills">Grills &amp; BBQ <span>18</span></button></li>
+              <li><button class="filter-btn" data-cat="seafood">Seafood <span>22</span></button></li>
+              <li><button class="filter-btn" data-cat="desserts">Desserts <span>10</span></button></li>
+              <li><button class="filter-btn" data-cat="drinks">Drinks <span>20</span></button></li>
+            </ul>
+          </div>
+          <div class="sidebar-card">
+            <h3>Price Range</h3>
+            <div class="price-range">
+              <input type="range" id="priceRange" min="0" max="50000" value="50000" step="500" />
+              <div class="price-range__labels">
+                <span>₦0</span>
+                <span id="priceValue">₦50,000</span>
+              </div>
+            </div>
+          </div>
+          <div class="sidebar-card">
+            <h3>Dietary</h3>
+            <ul class="checkbox-list">
+              <li><label><input type="checkbox" id="vegFilter" /> Vegetarian</label></li>
+              <li><label><input type="checkbox" id="spicyFilter" /> Spicy</label></li>
+              <li><label><input type="checkbox" id="glutenFilter" /> Gluten-Free</label></li>
+            </ul>
+          </div>
+        </aside>
+
+        <!-- MAIN MENU -->
+        <div class="menu-main">
+          <div class="menu-controls">
+            <p class="results-count"><span id="resultCount">0</span> dishes found</p>
+            <select id="sortSelect" class="sort-select">
+              <option value="default">Sort: Featured</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="name-asc">Name: A–Z</option>
+              <option value="rating">Highest Rated</option>
+            </select>
+          </div>
+          <div class="dishes__grid" id="menuGrid"></div>
+          <div class="menu-pagination" id="pagination"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CART TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <div class="mobile-nav" id="mobileNav">
+    <button class="mobile-nav__close" id="mobileClose">✕</button>
+    <ul><li><a href="index.html">Home</a></li><li><a href="menu.html">Menu</a></li><li><a href="auth.html">Sign In</a></li></ul>
+  </div>
+  <div class="overlay" id="overlay"></div>
+
+  <script src="js/app.js"></script>
+  <script src="js/menu.js"></script>
+</body>
+</html>
